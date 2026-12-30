@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth Rotation</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    img {
+      display: block;
+      width: 180px;
+      height: 210px;
+      object-fit: contain;
+      margin: 20px auto;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .equation {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .boxed-equation {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px;
+      border: 1px solid black;
+    }
+
+    math {
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Earth Rotation</h1>
+
+  <img id="earth" src="images/1.png" alt="Earth rotating">
+
+  <p><label for="percent-input">Increase Earth's rotation speed (%):</label></p>
+  <input id="percent-input" type="number" min="0" max="1000" step="1" value="0">
+  <input id="slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Increase Earth's rotation speed by a percentage">
+
+  <p>Solar days in one year: <strong id="days">365.24</strong></p>
+  <p></p>
+
+  <details>
+    <summary>Detailed explanation</summary>
+    <p>x is the percentage increase in Earth's rotation speed. The new rotation speed is:</p>
+    <p class="equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msup><msub><mi>ω</mi><mi>r</mi></msub><mo>′</mo></msup>
+            <mo>=</mo>
+            <msub><mi>ω</mi><mi>r</mi></msub>
+            <mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>x</mi><mn>100</mn></mfrac><mo>)</mo>
+          </mrow>
+          <annotation encoding="application/x-tex">\omega_r' = \omega_r\left(1+\frac{x}{100}\right)</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p>The rotation speed compared with the Sun is:</p>
+    <p class="equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msub><mi>ω</mi><mtext>relative</mtext></msub>
+            <mo>=</mo>
+            <msup><msub><mi>ω</mi><mi>r</mi></msub><mo>′</mo></msup>
+            <mo>−</mo>
+            <msub><mi>ω</mi><mi>o</mi></msub>
+          </mrow>
+          <annotation encoding="application/x-tex">\omega_{\text{relative}} = \omega_r' - \omega_o</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p>The length of one solar day and the number of solar days in a year are:</p>
+    <p class="equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msup><mi>T</mi><mo>′</mo></msup>
+            <mo>=</mo>
+            <mfrac>
+              <mrow><mn>2</mn><mi>π</mi></mrow>
+              <mrow>
+                <msup><msub><mi>ω</mi><mi>r</mi></msub><mo>′</mo></msup>
+                <mo>−</mo><msub><mi>ω</mi><mi>o</mi></msub>
+              </mrow>
+            </mfrac>
+          </mrow>
+          <annotation encoding="application/x-tex">T' = \frac{2\pi}{\omega_r' - \omega_o}</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p class="equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msup><mi>D</mi><mo>′</mo></msup><mo>=</mo>
+            <mfrac><mi>Y</mi><msup><mi>T</mi><mo>′</mo></msup></mfrac>
+          </mrow>
+          <annotation encoding="application/x-tex">D' = \frac{Y}{T'}</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p>Putting the new rotation speed into the day-count equation gives:</p>
+    <p class="boxed-equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msup><mi>D</mi><mo>′</mo></msup><mo>=</mo>
+            <mfrac><mi>Y</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac>
+            <mo>[</mo>
+            <msub><mi>ω</mi><mi>r</mi></msub>
+            <mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>x</mi><mn>100</mn></mfrac><mo>)</mo>
+            <mo>−</mo><msub><mi>ω</mi><mi>o</mi></msub><mo>]</mo>
+          </mrow>
+          <annotation encoding="application/x-tex">\boxed{ D' = \frac{Y}{2\pi} \left[ \omega_r\left(1+\frac{x}{100}\right)-\omega_o \right] }</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p>The same result written using the original day count is:</p>
+    <p class="boxed-equation">
+      <math display="block">
+        <semantics>
+          <mrow>
+            <msup><mi>D</mi><mo>′</mo></msup><mo>=</mo>
+            <msub><mi>D</mi><mn>0</mn></msub>
+            <mo>(</mo><mn>1</mn><mo>+</mo>
+            <mfrac>
+              <msub><mi>ω</mi><mi>r</mi></msub>
+              <mrow><msub><mi>ω</mi><mi>r</mi></msub><mo>−</mo><msub><mi>ω</mi><mi>o</mi></msub></mrow>
+            </mfrac>
+            <mfrac><mi>x</mi><mn>100</mn></mfrac><mo>)</mo>
+          </mrow>
+          <annotation encoding="application/x-tex">\boxed{ D' = D_0 \left( 1+\frac{\omega_r}{\omega_r-\omega_o} \frac{x}{100} \right) }</annotation>
+        </semantics>
+      </math>
+    </p>
+    <p>Here, Y is 365.2422 days and Earth's original rotation period is 0.99726957 days. A faster rotation makes each solar day shorter, so more solar days fit in one year.</p>
+  </details>
+
+  <script>
+    const yearLength = 365.2422;
+    const rotationPeriod = 0.99726957;
+    const frameCount = 8;
+    const slider = document.getElementById("slider");
+    const percentInput = document.getElementById("percent-input");
+    const days = document.getElementById("days");
+    const earth = document.getElementById("earth");
+    let frame = 1;
+    let animation;
+
+    function showNextFrame() {
+      frame = frame % frameCount + 1;
+      earth.src = `images/${frame}.png`;
+      earth.alt = `Earth rotation frame ${frame} of ${frameCount}`;
+    }
+
+    function updatePage(value) {
+      const increase = Math.min(1000, Math.max(0, Number(value)));
+      const rotationSpeed = (2 * Math.PI / rotationPeriod) * (1 + increase / 100);
+      const orbitSpeed = 2 * Math.PI / yearLength;
+      const dayCount = yearLength * (rotationSpeed - orbitSpeed) / (2 * Math.PI);
+      const speedMultiplier = 1 + increase / 100;
+
+      slider.value = increase;
+      percentInput.value = increase;
+      days.textContent = dayCount.toFixed(2);
+
+      clearInterval(animation);
+      animation = setInterval(showNextFrame, 560 / speedMultiplier);
+    }
+
+    slider.addEventListener("input", () => updatePage(slider.value));
+    percentInput.addEventListener("input", () => {
+      if (percentInput.value !== "") {
+        updatePage(percentInput.value);
+      }
+    });
+    updatePage(0);
+  </script>
+</body>
+</html>
